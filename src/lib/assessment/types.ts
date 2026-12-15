@@ -14,12 +14,17 @@ export type AssessmentFeature =
   | 'diagnostico'
   | 'adaptiveLayer'
   | 'documentos'
+  /** Objetivo do assessment e todos os entregáveis explicados. */
+  | 'entregaveis'
+  /** Exemplo claro e preenchido do que será entregue. */
+  | 'exemplo'
+  /** Proposta comercial com aceite online. */
+  | 'proposta'
   // Futuras (Orfeu-like), ainda não implementadas na plataforma nova:
   | 'onboard'
   | 'projects'
   | 'meetings'
   | 'executiveReview'
-  | 'proposta'
 
 export interface AssessmentContact {
   name: string
@@ -114,7 +119,10 @@ export interface Recommendation {
 export interface AssessmentDiagnostic {
   summary: DiagnosticSection
   sections: DiagnosticSection[]
+  /** Vazio omite a seção de benchmarks da página. */
   benchmarks: Benchmark[]
+  /** Título do bloco de ativos e lacunas. Default: "Ativos maduros, motor verde." */
+  diagnosisTitle?: string
   matureAssets: DiagnosticFinding[]
   gaps: DiagnosticFinding[]
   maturity: MaturityDimension[]
@@ -204,6 +212,125 @@ export interface AssessmentDocument {
   highlight?: boolean
 }
 
+// ─── Escopo e entregáveis ─────────────────────────────────────────────────────
+export interface ScopeGoal {
+  title: string
+  detail: string
+}
+
+export interface ScopePhase {
+  id: string
+  title: string
+  /** Janela relativa, ex.: "Semana 1". */
+  window: string
+  description: string
+  activities: string[]
+}
+
+export interface ScopeDeliverable {
+  id: string
+  /** Nome do entregável (ex.: "Health Check"). */
+  title: string
+  /** Uma frase: a pergunta que ele responde. */
+  question: string
+  /** O que é, em linguagem direta. */
+  what: string
+  /** Como é produzido. */
+  how: string
+  /** O que o cliente recebe, item a item. */
+  contents: string[]
+  /** Formato e uso. */
+  format: string
+  /** Como decidir com ele. */
+  decision: string
+}
+
+export interface AssessmentScope {
+  eyebrow: string
+  title: string
+  lead: string
+  goals: ScopeGoal[]
+  phases: ScopePhase[]
+  deliverables: ScopeDeliverable[]
+  /** O que precisamos do cliente. */
+  clientRole: string[]
+  /** O que o assessment não inclui. */
+  outOfScope: string[]
+}
+
+// ─── Exemplo do entregável ────────────────────────────────────────────────────
+export interface SampleScore {
+  dimension: string
+  /** 1 a 5. */
+  score: number
+  evidence: string
+}
+
+export interface SampleOpportunity {
+  id: string
+  title: string
+  area: string
+  kind: 'Automação' | 'IA' | 'Tecnologia' | 'Health check'
+  impact: 'Alto' | 'Médio' | 'Baixo'
+  effort: 'Alto' | 'Médio' | 'Baixo'
+  /** Ex.: "6–8 h/semana". */
+  gain: string
+  today: string
+  proposal: string
+}
+
+export interface SampleRoadmapStage {
+  window: string
+  title: string
+  items: string[]
+}
+
+export interface AssessmentSample {
+  eyebrow: string
+  title: string
+  lead: string
+  /** Aviso fixo de que o exemplo é ilustrativo. */
+  disclaimer: string
+  /** Cenário fictício usado no exemplo. */
+  scenario: string
+  scorecard: {
+    overall: string
+    summary: string
+    items: SampleScore[]
+  }
+  opportunities: SampleOpportunity[]
+  /** Uma ficha completa de oportunidade, do problema ao critério de aceite. */
+  spotlight: {
+    id: string
+    title: string
+    problem: string
+    flowBefore: string[]
+    flowAfter: string[]
+    result: { value: string; label: string }[]
+    risks: string[]
+    nextStep: string
+  }
+  roadmap: SampleRoadmapStage[]
+}
+
+// ─── Proposta comercial e aceite ──────────────────────────────────────────────
+export interface AssessmentProposal {
+  eyebrow: string
+  title: string
+  lead: string
+  /** Valor em unidades da moeda (ex.: 25000). */
+  amount: number
+  currency: 'BRL' | 'USD' | 'EUR'
+  /** Texto do preço, ex.: "preço fechado, por assessment". */
+  priceNote: string
+  includes: string[]
+  terms: { label: string; value: string }[]
+  /** Texto exibido junto à caixa de aceite. */
+  acceptanceStatement: string
+  /** Sobre o que acontece depois do aceite. */
+  afterAcceptance: string[]
+}
+
 // ─── Workspace ──────────────────────────────────────────────────────────────
 export interface AssessmentWorkspace {
   client: AssessmentClient
@@ -217,6 +344,9 @@ export interface AssessmentWorkspace {
   diagnostic?: AssessmentDiagnostic
   layer?: AssessmentLayerApplication
   documents?: AssessmentDocument[]
+  scope?: AssessmentScope
+  sample?: AssessmentSample
+  proposal?: AssessmentProposal
 }
 
 // ─── Navegação derivada ─────────────────────────────────────────────────────

@@ -10,5 +10,5 @@ export default async function AssessmentDiagnosticPage({
   const { clientId } = await params
   const workspace = getAssessment(clientId)
   if (!workspace || !workspace.diagnostic) notFound()
-  return <DiagnosticView diagnostic={workspace.diagnostic} />
+  return <DiagnosticView diagnostic={workspace.diagnostic} clientName={workspace.client.name} />
 }
