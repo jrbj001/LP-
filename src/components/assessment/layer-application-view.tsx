@@ -16,9 +16,11 @@ const CAPABILITY_ICONS = { integration: Cable, data: Braces, apis: Workflow, sec
 export function LayerApplicationView({
   layer,
   basePath,
+  clientName,
 }: {
   layer: AssessmentLayerApplication
   basePath: string
+  clientName: string
 }) {
   const locale = useLocale()
 
@@ -45,7 +47,7 @@ export function LayerApplicationView({
           connects={layer.connects}
           unlocks={layer.unlocks}
           capabilities={layer.capabilities}
-          systemsLabel="O que a Banana Brasil já tem — nada é substituído"
+          systemsLabel={`O que ${clientName} já tem — nada é substituído`}
         />
       </Section>
 
@@ -70,7 +72,7 @@ export function LayerApplicationView({
       </Section>
 
       {/* Sistemas */}
-      <Section title="Sistema atual" subtitle="O que a Banana Brasil já opera — e o papel de cada sistema na camada" icon={Server}>
+      <Section title="Sistema atual" subtitle={`O que ${clientName} já opera — e o papel de cada sistema na camada`} icon={Server}>
         <div className="space-y-3">
           {layer.systems.map(system => (
             <article key={system.id} id={system.id} className="rounded-2xl border border-black/[0.06] bg-white p-5">

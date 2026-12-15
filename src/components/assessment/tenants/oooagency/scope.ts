@@ -1,0 +1,188 @@
+import type { AssessmentScope } from '@/lib/assessment/types'
+
+/** Objetivo do assessment e explicação de cada entregável. */
+export const scope: AssessmentScope = {
+  eyebrow: 'Objetivo e entregáveis',
+  title: 'O que o assessment responde e o que você recebe ao final.',
+  lead:
+    'O assessment é um trabalho curto, com começo e fim definidos. Ele não implementa nada: olha a operação, mede, aponta onde tecnologia, IA e automação valem a pena e entrega um plano para começar pelo que importa.',
+  goals: [
+    {
+      title: 'Identificar oportunidades de tecnologia',
+      detail: 'Onde um sistema novo, uma integração ou uma ferramenta já usada de forma melhor reduz retrabalho e dá visibilidade ao time.',
+    },
+    {
+      title: 'Identificar oportunidades de IA',
+      detail: 'Onde a IA ajuda de verdade: pesquisa, rascunhos, resumos, classificação e consulta a dados. Também onde ela ainda não deve entrar.',
+    },
+    {
+      title: 'Automatizar processos',
+      detail: 'Quais tarefas repetitivas consomem horas do time e podem rodar sozinhas, com revisão humana onde o toque da agência importa.',
+    },
+    {
+      title: 'Fazer o health check da operação',
+      detail: 'Uma medição honesta de processos, ferramentas, dados, segurança e privacidade, e uso de IA, para saber de onde se parte.',
+    },
+    {
+      title: 'Preparar o início do trabalho',
+      detail: 'Um roadmap de 30, 60 e 90 dias com prioridades, responsáveis e critério de pronto, para a execução começar sem dúvida.',
+    },
+  ],
+  phases: [
+    {
+      id: 'discovery',
+      title: 'Discovery',
+      window: 'Semana 1',
+      description: 'Entender como a agência trabalha hoje, com as pessoas que fazem o trabalho.',
+      activities: [
+        'Kickoff com a liderança para alinhar objetivo, prioridades e restrições.',
+        'Entrevistas de 30 a 45 minutos com quem opera cada linha de serviço.',
+        'Levantamento das ferramentas em uso e de quem as usa.',
+        'Escolha de dois ou três projetos recentes como casos de referência.',
+      ],
+    },
+    {
+      id: 'health',
+      title: 'Health Check',
+      window: 'Semana 2',
+      description: 'Medir a operação em cinco dimensões, com evidência.',
+      activities: [
+        'Mapa dos fluxos de trabalho de ponta a ponta, do primeiro contato à entrega.',
+        'Revisão de ferramentas, integrações, dados e indicadores.',
+        'Revisão de acesso, segredos e tratamento de dados pessoais de artistas, parceiros e convidados.',
+        'Score por dimensão e leitura do que é forte e do que trava.',
+      ],
+    },
+    {
+      id: 'oportunidades',
+      title: 'Oportunidades',
+      window: 'Semana 3',
+      description: 'Transformar o que foi visto em uma lista priorizada de ações.',
+      activities: [
+        'Mapa de oportunidades de tecnologia, IA e automação.',
+        'Priorização por impacto, esforço e ganho de tempo.',
+        'Fichas detalhadas dos primeiros quick wins, com fluxo antes e depois.',
+        'Validação das prioridades com a liderança.',
+      ],
+    },
+    {
+      id: 'roadmap',
+      title: 'Roadmap e Executive Review',
+      window: 'Semana 4',
+      description: 'Fechar o plano e decidir os próximos passos.',
+      activities: [
+        'Roadmap de 30, 60 e 90 dias com responsáveis e critério de pronto.',
+        'Executive Review de 60 minutos com a liderança.',
+        'Entrega do relatório e da gravação da apresentação.',
+        'Recomendação do que contratar em seguida, sem obrigação de continuar.',
+      ],
+    },
+  ],
+  deliverables: [
+    {
+      id: 'E1',
+      title: 'Health Check da operação (Adaptive Index™)',
+      question: 'Em que ponto a operação está hoje?',
+      what: 'Um score de 1 a 5 em cinco dimensões, com a evidência de cada nota. É a fotografia honesta de onde a agência parte, sem comparar com padrão genérico de mercado.',
+      how: 'Entrevistas, revisão das ferramentas e dos fluxos reais dos projetos de referência. Cada nota aponta o que foi visto e quem confirmou.',
+      contents: [
+        'Score geral e score por dimensão: processos, ferramentas e integração, dados e indicadores, segurança e privacidade, uso de IA e cultura.',
+        'Evidência de cada nota, em frases curtas e verificáveis.',
+        'Pontos fortes que devem ser preservados.',
+        'Riscos que precisam de atenção antes de qualquer automação.',
+      ],
+      format: 'Relatório em página web, com versão em PDF.',
+      decision: 'Define o ponto de partida e quais riscos tratar antes de investir em automação.',
+    },
+    {
+      id: 'E2',
+      title: 'Mapa de processos e ferramentas',
+      question: 'Como o trabalho flui hoje e onde ele para?',
+      what: 'O desenho do fluxo de cada linha de serviço, da primeira conversa à entrega, com as ferramentas, as pessoas e os pontos em que alguém redigita, procura ou espera.',
+      how: 'Construído com quem faz o trabalho, a partir de projetos reais. Cada etapa mostra onde o dado nasce e para onde ele vai.',
+      contents: [
+        'Fluxo de ponta a ponta das quatro linhas de serviço.',
+        'Inventário de ferramentas, com dono e uso real.',
+        'Pontos de redigitação, de espera e de informação que só existe na cabeça das pessoas.',
+        'Dados que mais importam e onde estão guardados.',
+      ],
+      format: 'Diagramas e tabela, em página web.',
+      decision: 'Mostra onde está o desperdício e quais fluxos merecem ser tratados primeiro.',
+    },
+    {
+      id: 'E3',
+      title: 'Mapa de Oportunidades de tecnologia, IA e automação',
+      question: 'Onde vale investir e em que ordem?',
+      what: 'A lista completa de oportunidades encontradas, cada uma com o problema, a proposta, o ganho estimado, o esforço e o risco. Ordenada para você decidir sem ler o relatório inteiro.',
+      how: 'Cada oportunidade nasce de uma evidência do discovery. A priorização combina impacto, esforço e ganho de tempo, e é validada com a liderança.',
+      contents: [
+        'Oportunidades classificadas em tecnologia, IA, automação e health check.',
+        'Impacto, esforço e ganho estimado de tempo por oportunidade.',
+        'Dependências: o que precisa existir antes de cada uma.',
+        'O que fica de fora e por quê.',
+      ],
+      format: 'Tabela priorizada, com filtros, em página web.',
+      decision: 'Responde o que fazer primeiro e o que pode esperar.',
+    },
+    {
+      id: 'E4',
+      title: 'Fichas dos quick wins',
+      question: 'Como seria a primeira melhoria, na prática?',
+      what: 'Um documento por quick win, com o fluxo antes e depois, o resultado esperado, os riscos e o critério de aceite. Dá para contratar a execução direto a partir da ficha.',
+      how: 'Escolhemos de três a cinco oportunidades de maior impacto e menor esforço e as detalhamos até o nível de execução.',
+      contents: [
+        'Problema e situação atual, com o fluxo real.',
+        'Fluxo proposto, mostrando onde a pessoa continua decidindo.',
+        'Resultado esperado e como medir.',
+        'Riscos, premissas e critério de aceite.',
+      ],
+      format: 'Uma ficha por quick win, em página web e PDF.',
+      decision: 'Permite aprovar a primeira execução com escopo e critério de pronto claros.',
+    },
+    {
+      id: 'E5',
+      title: 'Roadmap 30-60-90 (Adaptive Roadmap™)',
+      question: 'Por onde começar e o que vem depois?',
+      what: 'O plano de início de trabalho em três janelas de tempo, com responsáveis, dependências e critério de pronto. Cada etapa limpa a operação e prepara a seguinte, e a IA entra quando o fluxo já está organizado.',
+      how: 'Montado a partir das prioridades validadas. Respeita o tamanho do time e não pressupõe contratação.',
+      contents: [
+        'O que fazer em 30, 60 e 90 dias.',
+        'Responsável por cada item, do lado da agência e do nosso.',
+        'Dependências e riscos de cada janela.',
+        'Indicadores para saber se funcionou.',
+      ],
+      format: 'Linha do tempo em página web, com versão em PDF.',
+      decision: 'Transforma o assessment em um plano de trabalho que a agência pode executar com ou sem a PixelPulseLab.',
+    },
+    {
+      id: 'E6',
+      title: 'Executive Review',
+      question: 'O que decidimos agora?',
+      what: 'Uma apresentação de 60 minutos com a liderança, com o resultado completo e a recomendação de próximos passos. Termina com uma decisão, não com uma lista de ideias.',
+      how: 'Conduzida pelos sócios da PixelPulseLab. A pauta e os materiais são enviados antes, e a sessão é gravada.',
+      contents: [
+        'Apresentação do health check, das oportunidades e do roadmap.',
+        'Discussão e ajuste das prioridades com a liderança.',
+        'Gravação da sessão e relatório final.',
+        'Recomendação do que contratar em seguida, sem compromisso.',
+      ],
+      format: 'Sessão de 60 minutos, remota, com gravação.',
+      decision: 'Fecha o assessment e define o primeiro passo do trabalho.',
+    },
+  ],
+  clientRole: [
+    'Um ponto focal na agência, para agendar as conversas e destravar acessos.',
+    'De quatro a seis entrevistas de 30 a 45 minutos com quem opera cada linha de serviço.',
+    'A lista das ferramentas em uso e, quando possível, acesso de leitura a elas.',
+    'Dois ou três projetos recentes como casos de referência.',
+    'Assinatura do NDA e da autorização de tratamento de dados antes do discovery.',
+  ],
+  outOfScope: [
+    'Implementar automações, integrações ou soluções de IA. Isso é uma contratação posterior, com escopo próprio.',
+    'Licenças, assinaturas e custos de ferramentas de terceiros.',
+    'Troca de ferramentas e migração de dados.',
+    'Estratégia criativa, de marca ou de mídia da agência.',
+    'Auditoria jurídica ou parecer formal de GDPR e LGPD.',
+    'Revisão de contratos de artistas e de parceiros.',
+  ],
+}

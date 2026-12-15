@@ -40,7 +40,7 @@ export function HomeView({ workspace }: { workspace: AssessmentWorkspace }) {
                   NDA e autorização LGPD
                 </p>
                 <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-neutral-500">
-                  A Banana Brasil dá ok neste termo para seguir o assessment e o compartilhamento confidencial.
+                  {client.name} dá ok neste termo para seguir o assessment e o compartilhamento confidencial.
                 </p>
               </div>
             </div>
@@ -84,12 +84,20 @@ export function HomeView({ workspace }: { workspace: AssessmentWorkspace }) {
 
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Link
-            href={`${base}/diagnostico`}
+            href={workspace.features.includes('entregaveis') ? `${base}/entregaveis` : `${base}/diagnostico`}
             className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900 text-white text-[14px] font-medium hover:bg-neutral-800 transition-all"
           >
-            Ver o diagnóstico
+            {workspace.features.includes('entregaveis') ? 'Ver objetivo e entregáveis' : 'Ver o diagnóstico'}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" strokeWidth={2} />
           </Link>
+          {workspace.features.includes('proposta') && (
+            <Link
+              href={`${base}/proposta`}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-black/[0.1] text-neutral-700 text-[14px] font-medium hover:bg-black/[0.02] transition-all"
+            >
+              Proposta e aceite
+            </Link>
+          )}
           <Link
             href={`${base}/como-funciona`}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-black/[0.1] text-neutral-700 text-[14px] font-medium hover:bg-black/[0.02] transition-all"

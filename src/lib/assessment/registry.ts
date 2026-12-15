@@ -1,10 +1,11 @@
 import {
-  Home, Layers, FileBarChart, Server, FileText, BookOpen, ShieldCheck,
+  Home, Layers, FileBarChart, Server, FileText, BookOpen, ShieldCheck, Target, ScanSearch, FileSignature,
 } from 'lucide-react'
 import type { AssessmentWorkspace, AssessmentFeature, AssessmentNavItem } from './types'
 import { bananaBrasil } from '@/components/assessment/tenants/banana-brasil'
+import { oooagency } from '@/components/assessment/tenants/oooagency'
 
-const ASSESSMENTS: AssessmentWorkspace[] = [bananaBrasil]
+const ASSESSMENTS: AssessmentWorkspace[] = [bananaBrasil, oooagency]
 
 /**
  * Segmentos estáticos sob /adaptive que NÃO podem ser usados como slug de
@@ -34,14 +35,18 @@ export function isAssessmentSlug(slug: string): boolean {
 const FEATURE_NAV: Partial<Record<AssessmentFeature, Omit<AssessmentNavItem, 'absolute'>>> = {
   home:          { label: 'Home',            href: '',                icon: Home },
   lgpdNda:       { label: 'NDA & LGPD',      href: '/lgpd-nda',       icon: ShieldCheck },
+  entregaveis:   { label: 'Objetivo e entregáveis', href: '/entregaveis', icon: Target },
+  exemplo:       { label: 'Exemplo do entregável',  href: '/exemplo',     icon: ScanSearch },
   framework:     { label: 'Framework',       href: '/framework',      icon: Layers },
   diagnostico:   { label: 'Diagnóstico',     href: '/diagnostico',    icon: FileBarChart },
   adaptiveLayer: { label: 'Adaptive Layer™', href: '/adaptive-layer', icon: Server },
+  proposta:      { label: 'Proposta e aceite', href: '/proposta',     icon: FileSignature },
   documentos:    { label: 'Documentos',      href: '/documentos',     icon: FileText },
 }
 
 const FEATURE_ORDER: AssessmentFeature[] = [
-  'home', 'lgpdNda', 'framework', 'diagnostico', 'adaptiveLayer', 'documentos',
+  'home', 'lgpdNda', 'entregaveis', 'exemplo', 'framework', 'diagnostico',
+  'adaptiveLayer', 'proposta', 'documentos',
 ]
 
 /**

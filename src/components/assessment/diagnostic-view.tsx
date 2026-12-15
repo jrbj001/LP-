@@ -63,7 +63,7 @@ function SectionBlock({ section }: { section: DiagnosticSection }) {
   )
 }
 
-function BenchmarkCard({ benchmark }: { benchmark: Benchmark }) {
+function BenchmarkCard({ benchmark, clientName }: { benchmark: Benchmark; clientName: string }) {
   return (
     <Reveal>
       <article className="rounded-2xl border border-black/[0.06] bg-white p-6 mb-4">
@@ -81,7 +81,7 @@ function BenchmarkCard({ benchmark }: { benchmark: Benchmark }) {
             <p className="text-[12px] text-neutral-600 leading-relaxed">{benchmark.whatTheyDid}</p>
           </div>
           <div className="rounded-xl bg-emerald-50/60 border border-emerald-900/10 p-4">
-            <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-emerald-700/70 mb-1.5">Lição para a Banana Brasil</p>
+            <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-emerald-700/70 mb-1.5">Lição para {clientName}</p>
             <p className="text-[12px] text-neutral-700 leading-relaxed">{benchmark.lesson}</p>
           </div>
         </div>
@@ -90,7 +90,14 @@ function BenchmarkCard({ benchmark }: { benchmark: Benchmark }) {
   )
 }
 
-export function DiagnosticView({ diagnostic }: { diagnostic: AssessmentDiagnostic }) {
+export function DiagnosticView({
+  diagnostic,
+  clientName,
+}: {
+  diagnostic: AssessmentDiagnostic
+  clientName: string
+}) {
+  const hasBenchmarks = diagnostic.benchmarks.length > 0
   return (
     <PageShell>
       <div className="mb-4"><Badge tone="green">Diagnóstico Digital</Badge></div>
@@ -113,16 +120,22 @@ export function DiagnosticView({ diagnostic }: { diagnostic: AssessmentDiagnosti
       {diagnostic.sections.map(s => <SectionBlock key={s.id} section={s} />)}
 
       {/* Benchmarks */}
-      <Reveal>
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-emerald-700/70 mb-2">05 — Benchmarks</p>
-        <h2 className="text-[22px] lg:text-[26px] font-semibold tracking-[-0.02em] text-neutral-900 mb-6">Quem já provou o modelo.</h2>
-      </Reveal>
-      {diagnostic.benchmarks.map(b => <BenchmarkCard key={b.id} benchmark={b} />)}
+      {hasBenchmarks && (
+        <>
+          <Reveal>
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-emerald-700/70 mb-2">05 — Benchmarks</p>
+            <h2 className="text-[22px] lg:text-[26px] font-semibold tracking-[-0.02em] text-neutral-900 mb-6">Quem já provou o modelo.</h2>
+          </Reveal>
+          {diagnostic.benchmarks.map(b => <BenchmarkCard key={b.id} benchmark={b} clientName={clientName} />)}
+        </>
+      )}
 
       {/* Ativos x Lacunas */}
       <Reveal>
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-emerald-700/70 mb-2 mt-12">06 — Diagnóstico</p>
-        <h2 className="text-[22px] lg:text-[26px] font-semibold tracking-[-0.02em] text-neutral-900 mb-6">Ativos maduros, motor verde.</h2>
+        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-emerald-700/70 mb-2 mt-12">{hasBenchmarks ? '06' : '05'} — Diagnóstico</p>
+        <h2 className="text-[22px] lg:text-[26px] font-semibold tracking-[-0.02em] text-neutral-900 mb-6">
+          {diagnostic.diagnosisTitle ?? 'Ativos maduros, motor verde.'}
+        </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-6">
           <div className="rounded-2xl border border-emerald-900/10 bg-emerald-50/50 p-5">
             <div className="flex items-center gap-2 mb-4">
@@ -156,6 +169,7 @@ export function DiagnosticView({ diagnostic }: { diagnostic: AssessmentDiagnosti
       </Reveal>
 
       {/* Maturidade */}
+      {diagnostic.maturity.length > 0 && (
       <Reveal>
         <div className="rounded-2xl border border-black/[0.06] bg-white overflow-hidden mb-14">
           <div className="px-5 py-3 border-b border-black/[0.05] bg-[#fafaf8]">
@@ -175,10 +189,11 @@ export function DiagnosticView({ diagnostic }: { diagnostic: AssessmentDiagnosti
           </div>
         </div>
       </Reveal>
+      )}
 
       {/* Recomendações */}
       <Reveal>
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-emerald-700/70 mb-2">07 — Recomendações</p>
+        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-emerald-700/70 mb-2">{hasBenchmarks ? '07' : '06'} — Recomendações</p>
         <h2 className="text-[22px] lg:text-[26px] font-semibold tracking-[-0.02em] text-neutral-900 mb-6">Em ordem de prioridade.</h2>
         <div className="space-y-3">
           {diagnostic.recommendations.map(r => (
